@@ -27,6 +27,16 @@ function Home() {
     setTasks(updated);
   };
 
+   const addTask = (title: string) => {
+    const newTask: Task = {
+      id: Date.now(),
+      title: title,
+      status: "todo"
+    };
+
+    setTasks([...tasks, newTask]);
+  };
+
   const filteredTasks = tasks.filter(task => task.status === filter);
 
   return (
@@ -38,6 +48,7 @@ function Home() {
         tasks={filteredTasks}
         status={filter}
         onChangeStatus={changeStatus}
+        onAdd={addTask}
       />
 
     </div>

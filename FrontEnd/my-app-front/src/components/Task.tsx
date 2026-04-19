@@ -19,16 +19,17 @@ function Task({ task, index, onChangeStatus }: Props) {
 
       <div className="w-[20%] flex gap-3 justify-end">
 
-        {task.status !== "deleted" && task.status !== "done" && (
+        {task.status !== "done" && task.status !== "deleted" && (
           <button
-            onClick={() => onChangeStatus(task.id, "doing")}
+            onClick={() =>
+              onChangeStatus(
+                task.id,
+                task.status === "todo" ? "doing" : "done"
+              )
+            }
             className="bg-orange-800 cursor-pointer active:scale-85 text-white px-4 py-2 rounded-lg hover:bg-orange-600"
           >
-            {task.status === "todo"
-              ? "Start"
-              : task.status === "doing"
-                ? "Done"
-                : null}
+            {task.status === "todo" ? "Start" : "Done"}
           </button>
         )}
 
