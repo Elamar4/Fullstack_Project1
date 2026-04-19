@@ -10,11 +10,11 @@ function Task() {
 
       <div className="w-[20%] flex gap-3 justify-end">
         
-        <button className="bg-orange-800 text-white px-4 py-2 rounded-lg transition duration-300 hover:bg-orange-600 hover:scale-105">
+        <button className="bg-orange-800 cursor-pointer active:scale-85 text-white px-4 py-2 rounded-lg transition duration-300 hover:bg-orange-600 hover:scale-105">
           Do
         </button>
 
-        <button className="bg-red-900 text-white px-4 py-2 rounded-lg transition duration-300 hover:bg-red-700 hover:scale-105">
+        <button className="bg-red-900 cursor-pointer active:scale-85 text-white px-4 py-2 rounded-lg transition duration-300 hover:bg-red-700 hover:scale-105">
           Delete
         </button>
 
