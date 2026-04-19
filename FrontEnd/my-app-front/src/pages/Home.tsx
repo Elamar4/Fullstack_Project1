@@ -6,7 +6,7 @@ import type { Task } from "../types/task";
 function Home() {
   const [filter, setFilter] = useState<Task["status"]>("todo");
 
-  const tasks: Task[] = [
+  const [tasks, setTasks] = useState<Task[]>([
     { id: 1, title: "React öyrən", status: "todo" },
     { id: 2, title: "Tailwind yaz", status: "doing" },
     { id: 3, title: "Project planla", status: "todo" },
@@ -17,18 +17,29 @@ function Home() {
     { id: 8, title: "Test yaz", status: "doing" },
     { id: 9, title: "Dokumentasiya hazırla", status: "todo" },
     { id: 10, title: "Köhnə task sil", status: "deleted" },
-    { id: 11, title: "Login səhifə yarat", status: "todo" },
-    { id: 12, title: "Register form yaz", status: "doing" },
-    { id: 13, title: "Dashboard qur", status: "done" },
-    { id: 14, title: "Notification əlavə et", status: "todo" },
-    { id: 15, title: "Dark mode yaz", status: "doing" }
-  ];
+  ]);
+
+  const changeStatus = (id: number, status: Task["status"]) => {
+    const updated = tasks.map(task =>
+      task.id === id ? { ...task, status } : task
+    );
+
+    setTasks(updated);
+  };
+
   const filteredTasks = tasks.filter(task => task.status === filter);
 
   return (
-    <div className="w-[80%] h-[90vh] bg-gray-400 rounded-2xl">
+    <div className="w-[80%] h-[90vh] bg-gray-400 rounded-2xl mx-auto ">
+
       <Navbar setFilter={setFilter} />
-      <TaskList tasks={filteredTasks} status={filter} />
+
+      <TaskList
+        tasks={filteredTasks}
+        status={filter}
+        onChangeStatus={changeStatus}
+      />
+
     </div>
   );
 }
