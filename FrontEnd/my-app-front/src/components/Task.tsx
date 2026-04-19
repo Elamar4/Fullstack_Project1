@@ -1,10 +1,17 @@
-function Task() {
+import type {Task} from "../types/task";
+
+type Props={
+    task: Task
+    index?: number
+}
+
+function Task({task, index}: Props) {
   return (
     <div className="w-full h-20 bg-green-950 rounded-2xl mb-4 flex items-center justify-between px-4">
       
       <div className="text-white w-[80%]">
         <p className="text-2xl">
-          <strong>1.</strong> jdfdfkdfmk
+          <strong>{index !== undefined ? index + 1 : ''}.</strong> {task.title}
         </p>
       </div>
 
